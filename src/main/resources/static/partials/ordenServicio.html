@@ -1,0 +1,42 @@
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Consulta de Orden de Servicio</h2>
+        </div>
+        <div class="card-body bg-light">
+            <form id="formBusquedaOrden" class="row g-3">
+                <div class="col-md-3">
+                    <label for="busqueda" class="form-label fw-bold">Búsqueda por:</label>
+                    <select id="busqueda" class="form-select">
+                        <option value="idOrden">ID Orden</option>
+                        <option value="Cliente">Cliente</option>
+                        <option value="Empleado">Empleado</option>
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <label for="searchInput" class="form-label fw-bold">Nombre / ID:</label>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Escribe aquí...">
+                </div>
+                <div class="col-md-2">
+                    <label for="fechaInicio" class="form-label fw-bold">Desde:</label>
+                    <input type="date" id="fechaInicio" class="form-control">
+                </div>
+                <div class="col-md-2">
+                    <label for="fechaFin" class="form-label fw-bold">Hasta:</label>
+                    <input type="date" id="fechaFin" class="form-control">
+                </div>
+                <div class="col-12 text-end mt-3">
+                    <button type="button" class="btn btn-secondary px-4 me-2" onclick="buscarOrdenServicio()">
+                        <i class="bi bi-search"></i> Buscar
+                    </button>
+                    <button type="button" class="btn btn-success px-4" onclick="abrirModalNuevaOrden()">
+                        <i class="bi bi-plus-circle"></i> Crear Nueva
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="resultados" class="mt-4"></div>
+</div>
+`;

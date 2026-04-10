@@ -1,0 +1,88 @@
+
+<!-- formCrearOrden.html  de static/ partials -->
+
+
+<!-- Datos del Cliente  -->
+
+<div class="row g-3">
+    <h5 class="modal-title fw-bold text-primary">Crear Orden de Servicio</h5>
+    <!-- Datos del Cliente -->
+    <div class="col-md-6">
+        <label for="nomCliente" class="form-label">Nombre</label>
+        <input type="text" class="form-control" id="nomCliente" placeholder="Nombre del cliente">
+    </div>
+    <div class="col-md-6">
+        <label for="paternoCliente" class="form-label">Apellido Paterno</label>
+        <input type="text" class="form-control" id="paternoCliente" placeholder="Apellido paterno">
+    </div>
+    <div class="col-md-6">
+        <label for="maternoCliente" class="form-label">Apellido Materno</label>
+        <input type="text" class="form-control" id="maternoCliente" placeholder="Apellido materno">
+    </div>
+    <div class="col-md-6">
+        <label for="telCasaCliente" class="form-label">Teléfono Casa</label>
+        <input type="text" class="form-control" id="telCasaCliente" placeholder="Ej. 5551234567">
+    </div>
+    <div class="col-md-6">
+        <label for="celularCliente" class="form-label">Celular</label>
+        <input type="text" class="form-control" id="celularCliente" placeholder="Ej. 5512345678">
+    </div>
+    <div class="col-md-6">
+        <label for="dirCliente" class="form-label">Dirección</label>
+        <input type="text" class="form-control" id="dirCliente" placeholder="Calle, número, ciudad">
+    </div>
+    <div class="col-md-6">
+        <label for="correoCliente" class="form-label">Correo</label>
+        <input type="email" class="form-control" id="correoCliente" placeholder="ejemplo@correo.com">
+    </div>
+
+    <!-- Datos de Orden -->
+    <div class="col-md-6">
+        <label for="idEmpleado" class="form-label">Empleado</label>
+        <select id="idEmpleado" class="form-select"></select>
+    </div>
+
+    <!-- Servicio -->
+    <div class="col-md-6">
+        <label for="nomServicio" class="form-label">Servicio</label>
+        <input type="text" class="form-control" id="nomServicio" placeholder="Nombre del servicio">
+    </div>
+    <div class="col-md-6">
+        <label for="descServicio" class="form-label">Descripción</label>
+        <input type="text" class="form-control" id="descServicio" placeholder="Detalles del servicio">
+    </div>
+
+    <!-- Otros -->
+    <!-- Otros -->
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label for="fechaEntrega" class="form-label">Fecha de Entrega</label>
+            <input type="datetime-local" id="fechaEntrega" name="fechaEntrega" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+            <label for="cantidad" class="form-label">Cantidad</label>
+            <input type="number" class="form-control" id="cantidad" value="1">
+        </div>
+        <div class="col-md-4">
+            <label for="costoInsumos" class="form-label">Costo Insumos</label>
+            <input type="number" class="form-control" id="costoInsumos" step="0.01">
+        </div>
+    </div>
+
+    <div class="row g-3 mt-2">
+        <div class="col-md-6">
+            <label for="subTotal" class="form-label">Subtotal</label>
+            <input type="number" class="form-control" id="subTotal" step="0.01">
+        </div>
+        <div class="col-md-6">
+            <label for="pagoTotal" class="form-label">Pago Total</label>
+            <input type="number" class="form-control" id="pagoTotal" step="0.01" readonly>
+        </div>
+    </div>
+
+
+    <!-- Botón -->
+    <div class="col-12 text-center">
+        <button type="button" class="btn btn-primary px-4" onclick="btnguardarOrdenModal()">Guardar</button>
+    </div>
+</div>

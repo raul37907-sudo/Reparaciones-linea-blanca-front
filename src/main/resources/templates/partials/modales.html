@@ -1,0 +1,59 @@
+<!-- modales.html  de templates/ partials -->
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="modalClientes" class="modal fade" id="modalAccionesCliente" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Acciones del Registro</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p id="clienteSeleccionado"></p>
+                <button class="btn btn-primary" id="btnModificar">Modificar</button>
+                <button class="btn btn-success" id="btnCrearOrden">Crear Orden Nueva</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:fragment="modalEmpleados" class="modal fade" id="modalAccionesEmpleado" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Gestión de Personal</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p id="empleadoSeleccionado" class="fw-bold"></p>
+                <button class="btn btn-primary" id="btnModificarEmpleado">Editar Datos</button>
+                <button class="btn btn-warning" id="btnVerHistorial">Historial</button>
+                <button class="btn btn-danger" id="btnBajaEmpleado">Baja</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para crear orden -->
+<div th:fragment="modalCrearOrden" class="modal fade" id="modalCrear" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header border-0">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formCrearOrden"></form>
+            </div>
+        </div>
+    </div>
+</div>
+    </div>
+</div>
+
+
+</body>
+</html>

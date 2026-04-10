@@ -1,0 +1,70 @@
+
+/* ===== Contenedor principal de Orden de Servicio ===== */
+/* Contenedor general */
+.orden-servicio-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 99%;
+    margin: 0 auto;
+}
+
+/* Formulario compacto */
+.formulario-busqueda {
+    background: #fff;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    max-width: 500px;   /* ancho fijo para que no se vea largo */
+    margin: 0 auto;     /* centrado */
+}
+
+.orden-servicio-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.orden-servicio-form input,
+.orden-servicio-form select {
+    padding: 8px 8px;
+    font-size: 14px;
+    border: 3px solid var(--border-color);
+    border-radius: 3px;
+}
+
+/* Botón pequeño */
+.orden-servicio-form button {
+    grid-column: span 2;
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 6px;
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.orden-servicio-form button:hover {
+    background: var(--secondary-color);
+}
+
+/* Tabla ocupa todo el ancho */
+.resultados {
+    width: 100%;
+}
+

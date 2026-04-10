@@ -1,0 +1,207 @@
+/* Variables de color para fácil mantenimiento  vistaPrincipal.css*/
+:root {
+    --primary-color: #1e3a8a;    /* Azul Navy Profundo */
+    --secondary-color: #3b82f6;  /* Azul Brillante */
+    --bg-app: #f8fafc;           /* Fondo gris casi blanco */
+    --text-main: #1e293b;        /* Texto oscuro suave */
+    --sidebar-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --accent-success: #10b981;   /* Verde para acciones positivas */
+}
+
+/* 1. Fondo de la Aplicación (Cuerpo) */
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    /* Degradado lineal suave de fondo */
+    background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%);
+    margin: 1;
+    display: flex;
+    height: 100vh;
+    padding: 24px;
+    box-sizing: border-box;
+    gap: 24px;
+    color: var(--text-main);
+}
+
+/* 2. Contenedor del Menú Lateral con Efecto de Profundidad */
+.sidebar {
+    width: 280px;
+    background: rgba(255, 255, 255, 5.9); /* Fondo blanco con ligera transparencia */
+    backdrop-filter: blur(10px); /* Efecto de desenfoque de fondo */
+    border: 1px solid rgba(255, 255, 255, 1.5);
+    border-radius: 24px;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.05), 0 10px 10px -15px rgba(0, 0, 0, 0.25);
+}
+
+/* 3. Área Principal (Contenedor de la derecha) */
+.main {
+    flex-grow: 1;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    /* Sombra más pronunciada para que parezca que "flota" */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+}
+
+
+
+
+.sidebar button {
+    padding: 14px 20px;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: left;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    background-color: transparent;
+    color: #64748b; /* Gris elegante */
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+}
+
+/* Efecto Hover Profesional */
+.sidebar button:hover {
+    background-color: #eff6ff;
+    color: var(--secondary-color);
+    transform: translateX(5px); /* Desplazamiento sutil */
+}
+
+/* Botón Activo (Simulado) */
+.sidebar button:active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* 2. Área Principal */
+.main {
+    flex-grow: 1;
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+/* 3. Buscador Estilo Moderno */
+.search-box {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 32px auto;
+    display: flex;
+    gap: 12px;
+}
+
+.search-box input {
+    flex-grow: 1;
+    padding: 12px 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 15px;
+    transition: border-color 0.3s;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+}
+
+.search-box button {
+    padding: 12px 28px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-box button:hover {
+    background-color: #1e40af;
+}
+
+/* ===== Tabla de Resultados Profesional ===== */
+.tabla table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.tabla th {
+    background: var(--primary-color);
+    color: #ffffff; /* Color de letra encabezados */
+    padding: 8px; /* Controla el alto de las filas en encabezado */
+    font-size: 12px;         /* Tamaño de letra encabezados */
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+.tabla td {
+    padding: 6px; /* Controla el alto de las filas en cuerpo */
+    border-bottom: 1px solid var(--border-color);
+    font-size: 12px; /* Tamaño de letra en celdas */
+    color: var(--text-main);
+}
+
+.tabla tr:nth-child(even) {
+    background-color: #f1f5f9; /* gris claro alternado */
+}
+
+.tabla tr:hover {
+    background-color: #e0f2fe; /* azul muy suave al pasar el mouse */
+    transition: background 0.3s ease;
+}
+
+/* Mensaje de resultados */
+.tabla p {
+    margin-top: 12px;
+    font-weight: 500;
+    color: var(--secondary-color);
+}
+/* ===== Paginador ===== */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.pagination button {
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: white;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.pagination button:hover {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.pagination button.active {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+}

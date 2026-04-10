@@ -1,0 +1,84 @@
+
+<div class="modal fade" id="modalNuevaOrden" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content shadow-lg border-0">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title px-3 fw-bold">Crear Orden de Servicio</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="formOrdenCompleto">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Nombre</label>
+                            <input type="text" class="form-control" id="nomCliente" value="${cliente.nombre || ''}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Apellido Paterno</label>
+                            <input type="text" class="form-control" id="paternoCliente" value="${cliente.paterno || ''}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Apellido Materno</label>
+                            <input type="text" class="form-control" id="maternoCliente" value="${cliente.materno || ''}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Teléfono Casa</label>
+                            <input type="text" class="form-control" id="telCasaCliente" value="${cliente.telCasa || ''}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Celular</label>
+                            <input type="text" class="form-control" id="celularCliente" value="${cliente.celular || ''}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Dirección</label>
+                            <input type="text" class="form-control" id="dirCliente" value="${cliente.direccion || ''}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Correo</label>
+                            <input type="email" class="form-control" id="correoCliente" value="${cliente.correo || ''}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Empleado</label>
+                            <select id="idEmpleado" class="form-select border-primary shadow-sm"></select>
+                        </div>
+
+                        <hr class="my-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-primary">Servicio</label>
+                            <input type="text" class="form-control" id="nomServicio" placeholder="Ej: labadora Lg 24 kg">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-primary">Descripción</label>
+                            <input type="text" class="form-control" id="descServicio" placeholder="Detalles de servicio">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Fecha de Entrega</label>
+                            <input type="datetime-local" id="fechaEntrega" class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Cantidad</label>
+                            <input type="number" class="form-control" id="cantidad" value="1">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Costo Insumos</label>
+                            <input type="number" class="form-control" id="costoInsumos"  step="0.01" oninput="calcularTotal()">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Subtotal</label>
+                            <input type="number" class="form-control" id="subTotal"  step="0.01" oninput="calcularTotal()">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Pago Total</label>
+                            <input type="number" class="form-control bg-light fw-bold text-primary" id="pagoTotal" readonly>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary px-4 shadow" onclick="btnguardarOrdenModal()">Guardar Orden</button>
+            </div>
+        </div>
+    </div>
+</div>;
