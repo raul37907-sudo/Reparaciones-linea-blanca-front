@@ -1,5 +1,51 @@
 // ordenServicio.js
 
+
+// 3. Ejecutar la función apenas cargue la página
+ document.addEventListener('DOMContentLoaded',  () => {
+   // 2. Ahora que el HTML ya existe en la página, llenamos el select
+     cargarEstatusDesdeBD();
+ });
+
+ // 3. Carga de Datos   de la  base consumida del  back
+  async function cargarEstatusDesdeBD() {
+
+  const selectEstatus = document.getElementById("busquedaStatus");  // se llama al  select  para  llenarlo
+      if (!selectEstatus) {
+       console.warn("El select 'busquedaStatus' no está disponible aún. Se cargará cuando sea necesario.");
+      return; // <--- Si no existe el select, se sale silenciosamente
+      }
+
+
+      try {
+          // 1. Llamada al endpoint que creaste (ajusta la URL si es necesario)
+          const respuesta = await fetch(`${API_BASE_URL}/estatus/listarAll`);
+          const listaEstatus = await respuesta.json();
+
+          selectEstatus.innerHTML = '<option value="">--Selecciona un estatus...--</option>';
+
+          listaEstatus.forEach(estatus => { // 2. Recorremos la lista y creamos las opciones
+              const nuevaOpcion = document.createElement('option');
+              nuevaOpcion.value =estatus.nomEstatus;
+              nuevaOpcion.textContent = estatus.nomEstatus;
+              selectEstatus.appendChild(nuevaOpcion);
+          });
+
+          console.log("Estatus cargados correctamente");
+
+      } catch (error) {
+          console.error("Hubo un fallo al cargar el select:", error);
+      }
+  }
+
+
+
+
+
+
+
+
+
 async function cargarOrdenServicio() { //llama al  html
     try {
         // 1. Cargamos el archivo parcial
@@ -45,7 +91,7 @@ async function buscarOrdenServicio() {
     // Configuración según el tipo de búsqueda
     switch (tipoBusqueda) {
         case "idOrden":
-            endpoint = `${API_BASE_URL}/ordenes/buscar`;
+            endpoint = `${API_BASE_URL}/clientes/buscar`;
             body = {
                 idOrden: parseInt(searchValue) || 0,
                 inicio: fechaInicio,
@@ -63,12 +109,11 @@ async function buscarOrdenServicio() {
             };
             break;
         case "Empleado":
-            endpoint = `${API_BASE_URL}/empleados/buscar`;
+            endpoint = `${API_BASE_URL}/clientes/buscar`;
             const partesEmp = searchValue.split(/\s+/);
             body = {
                 nomEmpleado: partesEmp[0] || "",
                 paternoEmpleado: partesEmp[1] || "",
-                maternoEmpleado: partesEmp[2] || "",
                 inicio: fechaInicio,
                 fin: fechaFin
             };
@@ -137,3 +182,4 @@ async function buscarOrdenServicio() {
         resultadosDiv.innerHTML = `<div class="alert alert-danger">Error al conectar con el servidor.</div>`;
     }
 }
+

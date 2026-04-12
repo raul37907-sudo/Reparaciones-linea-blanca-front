@@ -8,13 +8,23 @@
                 <div class="col-md-3">
                     <label for="busqueda" class="form-label fw-bold">Búsqueda por:</label>
                     <select id="busqueda" class="form-select">
-                        <option value="idOrden">ID Orden</option>
+                        <option value="idOrden">-- seleccionar opción --</option>
+                        <option value="idOrden">ID de la orden</option>
                         <option value="Cliente">Cliente</option>
                         <option value="Empleado">Empleado</option>
                     </select>
                 </div>
+
+                <div class="col-md-5">   <!-- selec de estatus -->
+                    <label for="busquedaStatus" class="form-label fw-bold">Búsqueda por estatus:</label>
+                    <select id="busquedaStatus" class="form-select">
+                        <option value="">-- Todos los estatus --</option>
+                    </select>
+                </div>
+
+
                 <div class="col-md-5">
-                    <label for="searchInput" class="form-label fw-bold">Nombre / ID:</label>
+                    <label for="searchInput" class="form-label fw-bold">Nombre: / ID Orden:</label>
                     <input type="text" id="searchInput" class="form-control" placeholder="Escribe aquí...">
                 </div>
                 <div class="col-md-2">

@@ -47,15 +47,28 @@
      if (modal) modal.hide();
  }
 
- // 3. Carga de Datos
+
+ // 3. Ejecutar la función apenas cargue la página
+document.addEventListener('DOMContentLoaded', () => {
+    cargarEmpleadosEnElModal();
+    // Aquí puedes meter cualquier otra carga inicial
+});
+
  async function cargarEmpleadosEnElModal() {
-     try {
+
+ const select = document.getElementById("idEmpleado");// se llama  al  select
+
+     // VALIDACIÓN CRÍTICA: Si el select no existe en el DOM actual, salimos de la función.
+     if (!select) {
+         console.warn("El select 'idEmpleado' no está disponible aún. Se cargará cuando sea necesario.");
+         return;
+     }
+     try{
          // NOTA: Quité 'http://localhost:8080' para usar rutas relativas.
          // Así no se romperá cuando subas tu app a producción.
          const res = await fetch(`${API_BASE_URL}/empleados/listarAll`);
          const data = await res.json();
 
-         const select = document.getElementById("idEmpleado");
          select.innerHTML = '<option value="">Selecciona un empleado...</option>';
 
          data.forEach(emp => {
@@ -65,7 +78,7 @@
              select.appendChild(option);
          });
      } catch (err) {
-         console.error("Error cargando empleados:", err);
+         console.error("Error cargando empleados en el  select :", err);
      }
  }
 
@@ -141,3 +154,5 @@
          console.error("Error:", error);
      }
  }
+
+

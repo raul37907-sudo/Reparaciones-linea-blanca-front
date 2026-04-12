@@ -7,8 +7,11 @@ function cargarSeccion(seccion) {
         cargarClientes();
 
     } else if (seccion === "orden-servicio")  {
-               cargarOrdenServicio();          }
-    else {
+               cargarOrdenServicio();
+                     // Le damos un pequeño tiempo para que el HTML se renderice y luego cargamos los combos
+                    setTimeout(cargarEstatusDesdeBD, 100);
+
+      }else {
     const dynamicContent = document.getElementById("dynamicContent");
             dynamicContent.innerHTML = `<img src="/img/allproductos.jpg" alt="Imagen principal">`;
     }
