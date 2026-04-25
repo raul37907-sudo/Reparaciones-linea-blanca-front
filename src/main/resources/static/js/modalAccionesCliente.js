@@ -22,59 +22,10 @@ function engancharFilasTabla(idTabla) {
             };
 
             console.log("Cliente detectado:", clienteSeleccionado);
-            mostrarModalOpciones(clienteSeleccionado);
         });
     });
 }
 
-function mostrarModalOpciones(cliente) {
-clienteSeleccionado = cliente;
-    // Si ya existe un modal, lo eliminamos para que no se duplique
-    const oldModal = document.getElementById('modalAcciones');
-    if (oldModal) {
-        const inst = bootstrap.Modal.getInstance(oldModal);
-        if (inst) inst.dispose();
-        oldModal.remove();
-    }
-
-    const modalHTML = `
-    <div class="modal fade" id="modalAcciones" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-sm modal-dialog-centered">
-            <div class="modal-content shadow-lg border-0 bg-dark text-white" style="border-radius: 15px; background: linear-gradient(145deg, #1e293b, #0f172a);">
-                <div class="modal-header border-0">
-                    <h6 class="modal-title">Cliente: ${cliente.id}</h6>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body text-center pb-4">
-                    <h5 class="mb-4 fw-bold">${cliente.nombre} ${cliente.paterno}</h5>
-                    <div class="d-grid gap-2">
-                        <button class="btn btn-primary shadow-sm py-2" onclick="prepararNuevaOrden()">
-                            <i class="bi bi-plus-circle me-2"></i>Crear Orden
-                        </button>
-                        <button class="btn btn-warning shadow-sm py-2 text-dark fw-bold">
-                            <i class="bi bi-pencil-square me-2"></i>Editar Datos
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>`;
-
-    document.body.insertAdjacentHTML('beforeend', modalHTML);
-   // 1. Guardamos el elemento (el cuerpo)
-   const modalElement = document.getElementById('modalAcciones');
-
-   // 2. Creamos la instancia (el cerebro) usando ese elemento
-   const modalInstance = new bootstrap.Modal(modalElement);
-
-   // Para limpiar cuando se cierre:
-   modalElement.addEventListener('hidden.bs.modal', function () {
-       modalElement.remove(); // Borra el HTML
-       console.log("Modal eliminado del sistema");
-   });
-  // 3. Ahora puedes usar ambos para cosas distintas:
-   modalInstance.show(); // Para mostrarlo
-   }
 
 
 
@@ -100,5 +51,6 @@ function prepararNuevaOrden() {
         console.log("Abriendo formulario de orden para:", clienteSeleccionado);
         abrirModalNuevaOrden(clienteSeleccionado);
     }, 300);
+
 }
 

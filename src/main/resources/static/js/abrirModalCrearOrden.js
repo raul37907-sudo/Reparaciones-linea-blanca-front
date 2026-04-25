@@ -1,114 +1,139 @@
 //abrirModalCrearOrden.js
 
-
+// --- abrirModalCrearOrden.js ---
 
 async function abrirModalNuevaOrden(cliente = {}) {
     try {
-        // 1. Cargamos el diseño desde el archivo externo
-        const response = await fetch('/partials/abrirModalCrearOrden.html');
-        const modalHTML = await response.text();
-
-        // 2. Limpieza de modales anteriores (esto es vital)
+        // 1. Limpieza total de instancias previas para evitar duplicados en el DOM
         const oldModal = document.getElementById('modalNuevaOrden');
         if (oldModal) {
             const inst = bootstrap.Modal.getInstance(oldModal);
             if (inst) inst.dispose();
             oldModal.remove();
         }
+        document.querySelectorAll('.modal-backdrop').forEach(b => b.remove());
 
-        // 3. Inyectamos el HTML en la página
+        // 2. Carga del HTML parcial
+        const response = await fetch('/partials/abrirModalCrearOrden.html');
+        const modalHTML = await response.text();
         document.body.insertAdjacentHTML('beforeend', modalHTML);
-        const modalElem = document.getElementById('modalNuevaOrden');
 
-        // 4. Llenamos los campos con los datos del cliente
-        const inputs = {
-            'nomCliente': cliente.nombre,
-            'paternoCliente': cliente.paterno,
-            'maternoCliente': cliente.materno,
-            'telCasaCliente': cliente.telCasa,
-            'celularCliente': cliente.celular,
-            'dirCliente': cliente.direccion,
-            'correoCliente': cliente.correo
-        };
+        // 3. Configuración interna del Modal
+        setTimeout(async () => {
+            const modalElem = document.getElementById('modalNuevaOrden');
+            await cargarEmpleadosEnElModal();
 
-        Object.keys(inputs).forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.value = inputs[id] || '';
-        });
+            // --- CONFIGURACIÓN DE BOTONES (MODO CREAR) ---
+            const btnNueva = document.getElementById("btnGuardarNueva");
+            const btnEdit = document.getElementById("btnActualizarOrden");
 
-        // 5. Configuración de Bootstrap y Limpieza al cerrar
-        const modalInst = new bootstrap.Modal(modalElem);
+            if (btnNueva && btnEdit) {
+                btnNueva.classList.remove("d-none"); // Mostrar Guardar
+                btnEdit.classList.add("d-none");    // Ocultar Actualizar
+                btnNueva.onclick = btnguardarOrdenModal; // Asignar función de creación
+            }
 
-        modalElem.addEventListener('hidden.bs.modal', () => {
-            modalElem.remove();
-            document.querySelectorAll('.modal-backdrop').forEach(b => b.remove());
-            console.log("Sistema KAOSSA: Modal destruido para liberar memoria.");
-        });
+            // Llenado de datos de cliente (si vienen desde la búsqueda de clientes)
+            if (cliente && (cliente.nombre || cliente.nomCliente)) {
+                const mapping = {
+                    'nomCliente': cliente.nombre || cliente.nomCliente || "",
+                    'paternoCliente': cliente.paterno || cliente.paternoCliente || "",
+                    'maternoCliente': cliente.materno || cliente.maternoCliente || "",
+                    'telCasaCliente': cliente.telCasa || cliente.telCasaCliente || "",
+                    'celularCliente': cliente.celular || cliente.celularCliente || "",
+                    'dirCliente': cliente.direccion || cliente.dirCliente || "",
+                    'correoCliente': cliente.correo || cliente.correoCliente || ""
+                };
+                Object.keys(mapping).forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = mapping[id];
+                });
+            }
 
-        modalInst.show();
+            engancharCalculos();
+            inicializarValidacionesTiempoReal();
 
-        // 6. Activar tus validaciones en tiempo real y cargar empleados
-        inicializarValidacionesTiempoReal();
-        await cargarEmpleadosSelect();
+            // 4. Mostrar el Modal
+            const myModal = new bootstrap.Modal(modalElem, { backdrop: 'static', keyboard: false });
+            myModal.show();
+        }, 150);
 
     } catch (error) {
-        console.error("Error al cargar el parcial del modal:", error);
-        alert("No se pudo cargar el formulario. Intenta de nuevo.");
+        console.error("Error crítico en el modal de Rylsa:", error);
     }
 }
 
-async function cargarEmpleadosSelect() {
+// Función de cálculo corregida (Nombre unificado para evitar ReferenceError)
+function calcularTotal() {
+    const insumos = parseFloat(document.getElementById('costoInsumos').value) || 0;
+    const sub = parseFloat(document.getElementById('subTotal').value) || 0;
+    const totalInput = document.getElementById('pagoTotal');
+    if (totalInput) {
+        totalInput.value = (insumos + sub).toFixed(2);
+    }
+}
+
+function engancharCalculos() {
+    const insumosEl = document.getElementById("costoInsumos");
+    const subTotalEl = document.getElementById("subTotal");
+    if (insumosEl && subTotalEl) {
+        insumosEl.addEventListener("input", calcularTotal);
+        subTotalEl.addEventListener("input", calcularTotal);
+    }
+}
+
+// Las funciones cargarEmpleadosEnElModal y inicializarValidacionesTiempoReal
+// deben permanecer igual a como las tenías anteriormente.
+
+
+
+
+// 2. CARGA DE EMPLEADOS AL SELECT
+async function cargarEmpleadosEnElModal() {
+    const select = document.getElementById("idSelectEmpleado");
+    if (!select) return;
+
     try {
-        const response = await fetch(`http://localhost:8080/empleados/listarAll`);
-        const empleados = await response.json();
-        const select = document.getElementById("idEmpleado");
-
-        select.innerHTML = empleados.map(emp =>
-            `<option value="${emp.idEmpleado}">${emp.nomEmpleado} ${emp.paternoEmpleado}</option>`
-        ).join('');
-    } catch (error) {
-        console.error("Error al cargar empleados:", error);
+        const res = await fetch(`${API_BASE_URL}/empleados/listarAll`);
+        const data = await res.json();
+        select.innerHTML = '<option value="">Selecciona un empleado...</option>';
+        data.forEach(emp => {
+            const option = document.createElement("option");
+            option.value = emp.idEmpleado;
+            option.textContent = `${emp.nomEmpleado} ${emp.paternoEmpleado} ${emp.maternoEmpleado}`;
+            select.appendChild(option);
+        });
+    } catch (err) {
+        console.error("Error cargando empleados:", err);
     }
 }
 
 
+
+// 4. GUARDADO DE DATOS
 async function btnguardarOrdenModal() {
     const modalElement = document.getElementById('modalNuevaOrden');
     const modalInstance = bootstrap.Modal.getInstance(modalElement);
 
-    // A. LISTA DE CAMPOS OBLIGATORIOS
-        const camposObligatorios = [
-            { id: "nomCliente", nombre: "Nombre del cliente" },
-            { id: "paternoCliente", nombre: "Apellido paterno" },
-            { id: "maternoCliente", nombre: "Apellido materno" },
-            { id: "telCasaCliente", nombre: "Teléfono de casa" },
-            { id: "celularCliente", nombre: "Celular" },
-            { id: "dirCliente", nombre: "Dirección" },
-            { id: "correoCliente", nombre: "Correo" },
-            { id: "idEmpleado", nombre: "Empleado" },
-            { id: "nomServicio", nombre: "Servicio" },
-            { id: "descServicio", nombre: "Descripción del servicio" },
-            { id: "cantidad", nombre: "Cantidad" },
-            { id: "costoInsumos", nombre: "Costo de insumos" },
-            { id: "subTotal", nombre: "Subtotal" },
-            { id: "fechaEntrega", nombre: "Fecha de entrega" }
-        ];
+    // Validación de campos obligatorios
+    const campos = [
+        { id: "nomCliente", nombre: "Nombre" },
+        { id: "paternoCliente", nombre: "Apellido Paterno" },
+        { id: "idSelectEmpleado", nombre: "Empleado" },
+        { id: "nomServicio", nombre: "Servicio" },
+        { id: "fechaEntrega", nombre: "Fecha de Entrega" }
+    ];
 
-        // B. VALIDACIÓN 1: ¿ESTÁN VACÍOS?
-        for (let campo of camposObligatorios) {
-            const el = document.getElementById(campo.id);
-            if (!el || !el.value.trim()) {
-                alert(`Debes llenar el campo: ${campo.nombre}`);
-                if(el) el.focus();
-                return; // Detiene el proceso
-            }
+    for (let c of campos) {
+        const el = document.getElementById(c.id);
+        if (!el || !el.value.trim()) {
+            alert(`El campo ${c.nombre} es obligatorio.`);
+            if(el) el.focus();
+            return;
         }
+    }
 
-        // C. VALIDACIÓN 2: ¿TIENEN FORMATO CORRECTO?
-        if (!validarFormatos()) {
-            return; // Si validarFormatos devuelve false, se detiene
-        }
-
+    if (!validarFormatos()) return;
 
     const payload = {
         "cliente": {
@@ -121,7 +146,7 @@ async function btnguardarOrdenModal() {
             "correoCliente": document.getElementById("correoCliente").value
         },
         "orden": {
-            "id_Empleado": parseInt(document.getElementById("idEmpleado").value),
+            "id_Empleado": parseInt(document.getElementById("idSelectEmpleado").value),
             "Pago_Total": parseFloat(document.getElementById("pagoTotal").value) || 0,
             "fechaFin": document.getElementById("fechaEntrega").value
         },
@@ -135,7 +160,7 @@ async function btnguardarOrdenModal() {
     };
 
     try {
-        const response = await fetch(`http://localhost:8080/detalles/crearOrdenCompleta`, {
+        const response = await fetch(`${API_BASE_URL}/detalles/crearOrdenCompleta`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
@@ -143,143 +168,57 @@ async function btnguardarOrdenModal() {
 
         if (response.ok) {
             alert("¡Orden Creada Exitosamente!");
+            if (typeof cargarOrdenServicio === 'function') cargarOrdenServicio();
+            modalInstance.hide();
         } else {
-            const errorText = await response.text();
-            alert("Error en el servidor al guardar: " + errorText);
+            const err = await response.text();
+            alert("Error al guardar: " + err);
         }
     } catch (error) {
         console.error("Error de conexión:", error);
-        alert("No se pudo conectar con el servidor.");
-    } finally {
-        // --- ESTO SE EJECUTA SIEMPRE (ÉXITO O ERROR) ---
-
-        // 1. Ocultar el modal visualmente
-        if (modalInstance) {
-            modalInstance.hide();
-        }
-
-        // 2. Limpieza forzada del DOM tras la animación
-        setTimeout(() => {
-            if (modalElement) {
-                modalElement.remove(); // Elimina el HTML del modal
-            }
-
-            // Limpiar rastro de Bootstrap en el body (clases y estilos)
-            document.body.classList.remove('modal-open');
-            document.body.style.overflow = '';
-            document.body.style.paddingRight = '';
-
-            // Eliminar cualquier fondo oscuro (backdrop) huérfano
-            const backdrops = document.querySelectorAll('.modal-backdrop');
-            backdrops.forEach(b => b.remove());
-
-            console.log("DOM Limpio y warnings prevenidos.");
-        }, 300);
     }
 }
 
-
-// Función auxiliar para calcular el total en tiempo real
-
-
-function calcularTotal() {
-    const insumos = parseFloat(document.getElementById('costoInsumos').value) || 0;
-    const sub = parseFloat(document.getElementById('subTotal').value) || 0;
-    document.getElementById('pagoTotal').value = (insumos + sub).toFixed(2);
-}
-
-
+// 5. VALIDACIONES
 function validarCampo(id, regex, mensajeError) {
     const input = document.getElementById(id);
     if (!input) return;
 
-    // Buscamos si ya existe el mensaje de error para no duplicarlo
     let errorSpan = input.parentNode.querySelector(`.error-msg-${id}`);
     if (!errorSpan) {
         errorSpan = document.createElement("span");
-        errorSpan.className = `error-msg error-msg-${id}`;
-        errorSpan.style.color = "#dc3545"; // Rojo Bootstrap
-        errorSpan.style.fontSize = "11px";
-        errorSpan.style.marginTop = "4px";
-        errorSpan.style.display = "block";
+        errorSpan.className = `error-msg error-msg-${id} text-danger small d-block mt-1`;
         input.parentNode.appendChild(errorSpan);
     }
 
     input.addEventListener("input", () => {
         const valor = input.value.trim();
-
-        // Si el campo está vacío, no mostrar error
-        if (valor === "") {
+        if (valor === "" || regex.test(valor)) {
             errorSpan.textContent = "";
             input.classList.remove("is-invalid");
-            return;
-        }
-
-        // Validar contra el regex
-        if (!regex.test(valor)) {
-            errorSpan.textContent = mensajeError;
-            input.classList.add("is-invalid"); // Borde rojo
-            input.classList.remove("is-valid");
         } else {
-            errorSpan.textContent = "";
-            input.classList.remove("is-invalid");
-            input.classList.add("is-valid"); // Borde verde si es correcto
+            errorSpan.textContent = mensajeError;
+            input.classList.add("is-invalid");
         }
     });
-
-
-
-  input.addEventListener("input", () => {
-    if (!regex.test(input.value.trim())) {
-      errorSpan.textContent = mensajeError;
-    } else {
-      errorSpan.textContent = "";
-    }
-  });
-}
-
-
-function validarFormatos() {
-    const validaciones = [
-        { id: "nomCliente", reg: /^[A-Za-zÁÉÍÓÚáéíóúñÑ\s]+$/, msg: "El nombre solo debe contener letras" },
-        { id: "paternoCliente", reg: /^[A-Za-zÁÉÍÓÚáéíóúñÑ\s]+$/, msg: "El apellido paterno solo debe contener letras" },
-        { id: "maternoCliente", reg: /^[A-Za-zÁÉÍÓÚáéíóúñÑ\s]+$/, msg: "El apellido materno solo debe contener letras" },
-        { id: "telCasaCliente", reg: /^[0-9]{10}$/, msg: "El teléfono de casa debe tener 10 dígitos numéricos" },
-        { id: "celularCliente", reg: /^[0-9]{10}$/, msg: "El celular debe tener 10 dígitos numéricos" },
-        { id: "correoCliente", reg: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, msg: "El correo no tiene un formato válido" },
-        { id: "cantidad", reg: /^[0-9]+$/, msg: "La cantidad debe ser un número entero" },
-        { id: "costoInsumos", reg: /^[0-9]+(\.[0-9]{1,2})?$/, msg: "El costo de insumos debe ser un número válido" },
-        { id: "subTotal", reg: /^[0-9]+(\.[0-9]{1,2})?$/, msg: "El subtotal debe ser un número válido" }
-    ];
-
-    for (let v of validaciones) {
-        const input = document.getElementById(v.id);
-        if (input && !v.reg.test(input.value.trim())) {
-            alert(v.msg);
-            input.focus();
-            return false;
-        }
-    }
-    return true;
 }
 
 function inicializarValidacionesTiempoReal() {
-    // Letras para nombres y apellidos
     const regexLetras = /^[A-Za-zÁÉÍÓÚáéíóúñÑ\s]*$/;
-    validarCampo("nomCliente", regexLetras, "Ingrese solo letras");
-    validarCampo("paternoCliente", regexLetras, "Ingrese solo letras");
-    validarCampo("maternoCliente", regexLetras, "Ingrese solo letras");
+    validarCampo("nomCliente", regexLetras, "Solo letras");
+    validarCampo("paternoCliente", regexLetras, "Solo letras");
+    validarCampo("maternoCliente", regexLetras, "Solo letras");
+    validarCampo("telCasaCliente", /^[0-9]{0,10}$/, "Máximo 10 números");
+    validarCampo("celularCliente", /^[0-9]{0,10}$/, "Máximo 10 números");
+    validarCampo("correoCliente", /^[^\s@]*@[^\s@]*\.[^\s@]*$/, "Correo inválido");
+}
 
-    // Números exactos (10 dígitos) para teléfonos
-    validarCampo("telCasaCliente", /^[0-9]{0,10}$/, "Solo números (máx 10)");
-    validarCampo("celularCliente", /^[0-9]{0,10}$/, "Solo números (máx 10)");
-
-    // Correo electrónico
-    validarCampo("correoCliente", /^[^\s@]*@[^\s@]*\.[^\s@]*$/, "Formato de correo inválido (ejemplo@dominio.com)");
-
-    // Números para costos y cantidades
-    const regexMoneda = /^[0-9]*(\.[0-9]{0,2})?$/;
-    validarCampo("cantidad", /^[0-9]*$/, "Solo números enteros");
-    validarCampo("costoInsumos", regexMoneda, "Monto inválido (ej: 100.00)");
-    validarCampo("subTotal", regexMoneda, "Monto inválido (ej: 500.00)");
+function validarFormatos() {
+    const correo = document.getElementById("correoCliente").value.trim();
+    const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (correo && !regexCorreo.test(correo)) {
+        alert("El formato del correo no es válido.");
+        return false;
+    }
+    return true;
 }

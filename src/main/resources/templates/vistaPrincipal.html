@@ -31,7 +31,7 @@
     <!-- Contenido dinámico -->
     <div id="dynamicContent">
         <!-- Encabezado o título -->
-        <h1>Bienvenido al Sistema de Gestión</h1>
+        <h1>Bienvenido al Sistema de Gestión -- Rylsa--</h1>
         <p>Selecciona una opción del menú lateral para comenzar.</p>
 
         <img th:src="@{/img/allproductos.jpg}" alt="Imagen principal" width="1000" height="450">
@@ -39,11 +39,16 @@
 </div>
 
 
-<!-- Modal para crear orden -->
+<!-- Modal para crear  -->
 <div th:replace="~{partials/modales :: modalCrearOrden}"></div>
 <!-- Modales de acciones  -->
 <div th:replace="~{partials/modales :: modalClientes}"></div>
 <div th:replace="~{partials/modales :: modalEmpleados}"></div>
+<div th:replace="~{partials/modales :: modalCrearEmpleado}"></div >
+<div th:replace="~{partials/modales :: modalOpcionesOrden}"></div >
+
+<div th:replace="~{partials/actualizarCliente :: modalActualizarCliente}"></div>
+
 
 
 <!-- Scripts -->
@@ -51,6 +56,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+<script th:src="@{/js/limpiarYDestruirModales.js}"></script>
 <script th:src="@{/js/paginador.js}"></script>
 <script th:src="@{/js/vistaPrincipal.js}"></script>
 
@@ -58,9 +64,12 @@
 <script th:src="@{/js/clientes.js}"></script>
 <script th:src="@{/js/ordenServicio.js}"></script>
 
-<script th:src="@{/js/logicaCrearOrden.js}"></script>
 <script th:src="@{/js/modalAccionesCliente.js}"></script>
-<script th:src="@{/js/abrirModalCrearOrden.js}"></script>
+<script th:src="@{/js/abrirModalCrearOrden.js}"></script>  <!-- de seccion  orden -->
+<script th:src="@{/js/actualizaCliente.js}"></script> <!-- llama  el  modal  de crear orden -->
+<script th:src="@{/js/configClicEnTabla.js}"></script> <!-- una solo  funcion para  todas las tablas -->
+
+
 
 <script>
     document.addEventListener('hidden.bs.modal', function () {

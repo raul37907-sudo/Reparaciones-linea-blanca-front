@@ -69,6 +69,7 @@ function renderTableWithPagination(data, tbodyId, rowRenderer, itemsPerPage = CO
                 actualizarVista();
             };
             pagination.appendChild(btn);
+            attachRowClickHandlers();
         }
 
         // Botón Siguiente
@@ -88,6 +89,7 @@ function renderTableWithPagination(data, tbodyId, rowRenderer, itemsPerPage = CO
     function actualizarVista() {
         renderTable(currentPage);
         renderPagination();
+        attachRowClickHandlers();
     }
 
     // Inicio inicial
